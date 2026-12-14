@@ -1,3 +1,4687 @@
 apiVersion: v1
-entries: {}
-generated: "2026-12-14T00:00:00Z"
+entries:
+  affinity-node-selector:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Affinity Node Selector
+      kubewarden/mutation: "false"
+      kubewarden/resources: CronJob, DaemonSet, Deployment, Job, Pod, StatefulSet
+      kubewarden/rules: |
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - cronjobs
+          - jobs
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - daemonsets
+          - deployments
+          - statefulsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.8
+    created: "2026-12-14T17:45:01.557101833Z"
+    description: This Policy allows setting a key and value for `nodeSelector` when
+      assigning pods to nodes.   `nodeSelector` is a field of PodSpec. It specifies
+      a map of key-value pairs. For the pod to be eligible to scheduled on a node,
+      the node must have each of the indicated key-value pairs as labels (it can have
+      additional labels as well).
+    digest: dd859ba8ad01f97c57a3af4d7f51f137e8624df66c5d538ef4eb837b27db346b
+    home: https://github.com/rancher/suse-security-policies
+    name: affinity-node-selector
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/affinity-node-selector:v1.0.8
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/affinity-node-selector-1.0.8/affinity-node-selector-1.0.8.tgz
+    version: 1.0.8
+  allow-privilege-escalation-psp:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Allow Privilege Escalation PSP
+      kubewarden/mutation: "true"
+      kubewarden/resources: Deployment,Replicaset,Statefulset,Daemonset,Replicationcontroller,Job,Cronjob,Pod
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - statefulsets
+          - daemonsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.16
+    created: "2026-12-14T17:45:01.906020614Z"
+    description: Replacement for the Kubernetes Pod Security Policy that controls
+      the allowance of privilege escalation in containers and init containers of a
+      pod
+    digest: 870451fe54565d6a264842f84b637676679a5ba9cb596d218e857bb53cace211
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - PSP
+    - privilege escalation
+    name: allow-privilege-escalation-psp
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/allow-privilege-escalation-psp:v1.0.16
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/allow-privilege-escalation-psp-1.0.16/allow-privilege-escalation-psp-1.0.16.tgz
+    version: 1.0.16
+  allowed-fsgroups-psp:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Allowed Fs Groups PSP
+      kubewarden/mutation: "true"
+      kubewarden/resources: Pod
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.15
+    created: "2026-12-14T17:45:02.196407974Z"
+    description: Replacement for the Kubernetes Pod Security Policy that controls
+      the usage of fsGroups in the pod security context
+    digest: 4b75f2389ebf92557b83df2b200f657e1a7056f4eba4f431ea7115aa8ddf8e4e
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - psp
+    - container
+    - runtime
+    name: allowed-fsgroups-psp
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/allowed-fsgroups-psp:v1.0.15
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/allowed-fsgroups-psp-1.0.15/allowed-fsgroups-psp-1.0.15.tgz
+    version: 1.0.15
+  allowed-proc-mount-types-psp:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Allowed Proc Mount Types PSP
+      kubewarden/mutation: "false"
+      kubewarden/resources: Pod
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.18
+    created: "2026-12-14T17:45:02.508234554Z"
+    description: Replacement for the Kubernetes Pod Security Policy that controls
+      the usage of /proc mount types
+    digest: bff0758c0de998f9c5f9278ccae17b0476f5a41834a6512ad2dea1f94e35c39f
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - psp
+    - container
+    - runtime
+    name: allowed-proc-mount-types-psp
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/allowed-proc-mount-types-psp:v1.0.18
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/allowed-proc-mount-types-psp-1.0.18/allowed-proc-mount-types-psp-1.0.18.tgz
+    version: 1.0.18
+  annotations:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Annotations
+      kubewarden/mutation: "false"
+      kubewarden/resources: '*'
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - statefulsets
+          - daemonsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 0.1.14
+    created: "2026-12-14T17:45:02.806463186Z"
+    description: A policy that validates annotations of Kubernetes' resources
+    digest: a5fafcf0cebcea205d5bdf3cb45301e836a42592501d09615150036acc06f86d
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - annotations
+    name: annotations
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/annotations:v0.1.14
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/annotations-0.1.14/annotations-0.1.14.tgz
+    version: 0.1.14
+  bucket-approved-region:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Bucket Approved Region
+      kubewarden/mutation: "false"
+      kubewarden/resources: Bucket
+      kubewarden/rules: |
+        - apiGroups:
+          - source.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - buckets
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:03.064152105Z"
+    description: Bucket region must be one of the approved regions.
+    digest: 03f25d85ab9566f985fac8c53dc97f53ab9ab78f00ed26e9dfb536875d17eb7f
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: bucket-approved-region
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/bucket-approved-region:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/bucket-approved-region-1.0.6/bucket-approved-region-1.0.6.tgz
+    version: 1.0.6
+  bucket-endpoint-domain:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Bucket Endpoint Domain
+      kubewarden/mutation: "false"
+      kubewarden/resources: Bucket
+      kubewarden/rules: |
+        - apiGroups:
+          - source.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - buckets
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:03.30230008Z"
+    description: Bucket endpoint domain must be one of the trusted domains.
+    digest: 251e51a1c39746e160c2240a9b338d9830b2f5334a90bd12b6514ed204f5038a
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: bucket-endpoint-domain
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/bucket-endpoint-domain:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/bucket-endpoint-domain-1.0.6/bucket-endpoint-domain-1.0.6.tgz
+    version: 1.0.6
+  bucket-insecure-connections:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Bucket Insecure Connections
+      kubewarden/mutation: "false"
+      kubewarden/resources: Bucket
+      kubewarden/rules: |
+        - apiGroups:
+          - source.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - buckets
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:03.537846376Z"
+    description: Ensure that Bucket objects do not use insecure connections
+    digest: e41b2c3871be6d11eeca1f49ab03385b9a16c22d836afdf85f4cacec77b078bc
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: bucket-insecure-connections
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/bucket-insecure-connections:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/bucket-insecure-connections-1.0.6/bucket-insecure-connections-1.0.6.tgz
+    version: 1.0.6
+  capabilities-psp:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Capabilities PSP
+      kubewarden/mutation: "true"
+      kubewarden/resources: Pod,Deployment,ReplicaSet,StatefulSet,DaemonSet,Job,CronJob,ReplicationController
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - statefulsets
+          - daemonsets
+          operations:
+          - CREATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+    apiVersion: v2
+    appVersion: 1.0.16
+    created: "2026-12-14T17:45:03.809956026Z"
+    description: Replacement for the Kubernetes Pod Security Policy that controls
+      the usage of capabilities
+    digest: 15c9da37198ce12de4bc0eaeb7ca1e7326ab42c2360c8136825f43a61516f8b1
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - psp
+    - container
+    - capability
+    - capabilities
+    name: capabilities-psp
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/capabilities-psp:v1.0.16
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/capabilities-psp-1.0.16/capabilities-psp-1.0.16.tgz
+    version: 1.0.16
+  cel-policy:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/contextAwareResources: |
+        - apiVersion: v1
+          kind: Namespace
+      kubewarden/displayName: CEL Policy
+      kubewarden/mutation: "false"
+      kubewarden/resources: Any
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - '*'
+          operations:
+          - CREATE
+          - UPDATE
+          - DELETE
+    apiVersion: v2
+    appVersion: 1.6.6
+    created: "2026-12-14T17:45:04.1154604Z"
+    description: A policy that evaluates CEL expressions
+    digest: 170714be0410c56aef71cf184ca4385dd3296acf361d5268c9c14c3e21f0f42d
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - compliance
+    - CEL
+    - ValidatingAdmissionPolicy
+    - Common Expression Language
+    name: cel-policy
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/cel-policy:v1.6.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/cel-policy-1.6.6/cel-policy-1.6.6.tgz
+    version: 1.6.6
+  container-block-sysctl:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Container Block Sysctls
+      kubewarden/mutation: "false"
+      kubewarden/resources: Deployment, Job, ReplicationController, ReplicaSet, DaemonSet,
+        StatefulSet, CronJob
+      kubewarden/rules: |
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - daemonsets
+          - statefulsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:04.418411918Z"
+    description: Setting sysctls can allow containers unauthorized escalated privileges
+      to a Kubernetes node.
+    digest: 22e407fd6d86a3929f22f90df0d63ff8e1e9e247895171fc6d813929091ce71d
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - pci-dss
+    - cis-benchmark
+    - mitre-attack
+    - nist800-190
+    - gdpr
+    - default
+    name: container-block-sysctl
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/container-block-sysctl:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/container-block-sysctl-1.0.6/container-block-sysctl-1.0.6.tgz
+    version: 1.0.6
+  container-block-sysctl.cve-2022-0811:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Container Block Sysctls CVE-2022-0811
+      kubewarden/mutation: "false"
+      kubewarden/resources: Deployment, Job, ReplicationController, ReplicaSet, DaemonSet,
+        StatefulSet, CronJob
+      kubewarden/rules: |
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - daemonsets
+          - statefulsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:04.704803963Z"
+    description: Setting sysctls can allow containers unauthorized escalated privileges
+      to a Kubernetes node.
+    digest: bfa70906fd298d458b50546e7436d9525280bb981ed1f8490e63a169df5d2c7b
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - pci-dss
+    - cis-benchmark
+    - mitre-attack
+    - nist800-190
+    - gdpr
+    - default
+    name: container-block-sysctl.cve-2022-0811
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/container-block-sysctl.cve-2022-0811:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/container-block-sysctl.cve-2022-0811-1.0.6/container-block-sysctl.cve-2022-0811-1.0.6.tgz
+    version: 1.0.6
+  container-resources:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Container Resources
+      kubewarden/mutation: "true"
+      kubewarden/resources: Pod, Replicationcontroller, Deployments, Replicaset, Statefulset,
+        Daemonset, Job, Cronjob
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - statefulsets
+          - daemonsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.3.9
+    created: "2026-12-14T17:45:04.965348254Z"
+    description: Policy is designed to enforce constraints on the resource requirements
+      of Kubernetes containers
+    digest: 304b608ad74a980a1f2501232f9bce5ab4350cce4f838bd748b31311e0ff2318
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - container
+    - resources
+    name: container-resources
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/container-resources:v1.3.9
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/container-resources-1.3.9/container-resources-1.3.9.tgz
+    version: 1.3.9
+  container-running-as-root:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Container Running As Root
+      kubewarden/mutation: "false"
+      kubewarden/resources: Deployment, Job, ReplicationController, ReplicaSet, DaemonSet,
+        StatefulSet, CronJob
+      kubewarden/rules: |
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - daemonsets
+          - statefulsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.7
+    created: "2026-12-14T17:45:05.271341881Z"
+    description: Running as root gives the container full access to all resources
+      in the VM it is running on. Containers should not run with such access rights
+      unless required by design. This Policy enforces that the `securityContext.runAsNonRoot`
+      attribute is set to `true`.
+    digest: 847ce71b6a62e405eaf333f7fe7ee5a18a6f6891d243a2942075c552cd943c6c
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - pci-dss
+    - cis-benchmark
+    - mitre-attack
+    - nist800-190
+    - gdpr
+    - default
+    name: container-running-as-root
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/container-running-as-root:v1.0.7
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/container-running-as-root-1.0.7/container-running-as-root-1.0.7.tgz
+    version: 1.0.7
+  container-running-as-user:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Container Running As User
+      kubewarden/mutation: "false"
+      kubewarden/resources: Deployment, Job, ReplicationController, ReplicaSet, DaemonSet,
+        StatefulSet, CronJob
+      kubewarden/rules: |
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - daemonsets
+          - statefulsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.7
+    created: "2026-12-14T17:45:05.55814742Z"
+    description: Containers has a feature in which you specify the ID of the user
+      which all processes in the container will run with. This Policy enforces that
+      the `securityContext.runAsUser` attribute is set to a uid greater than root
+      uid. Running as root user gives the container full access to all resources in
+      the VM it is running on. Containers should not run with such access rights unless
+      required by design.
+    digest: b9eca0ffc716c83c1fd0831438a451de45bd41ffa309c3e3ba9e4a9f0872ba8d
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - pci-dss
+    - cis-benchmark
+    - mitre-attack
+    - nist800-190
+    - gdpr
+    - default
+    name: container-running-as-user
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/container-running-as-user:v1.0.7
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/container-running-as-user-1.0.7/container-running-as-user-1.0.7.tgz
+    version: 1.0.7
+  containers-block-specific-image-names:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Containers Block Specific Image Names
+      kubewarden/mutation: "false"
+      kubewarden/resources: CronJob, DaemonSet, Deployment, Job, Pod, StatefulSet
+      kubewarden/rules: |
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - cronjobs
+          - jobs
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - daemonsets
+          - deployments
+          - statefulsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:05.835556944Z"
+    description: This Policy prohibits images with certain image names from being
+      deployed by specifying a list of unapproved names.
+    digest: 418a90f854b89f210e9d2f0f74e0f02f91d19b1a12a1d1210efb09e17970c9e2
+    home: https://github.com/rancher/suse-security-policies
+    name: containers-block-specific-image-names
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/containers-block-specific-image-names:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/containers-block-specific-image-names-1.0.6/containers-block-specific-image-names-1.0.6.tgz
+    version: 1.0.6
+  containers-block-ssh-port:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Containers Block Ssh Port
+      kubewarden/mutation: "false"
+      kubewarden/resources: Deployment, Job, ReplicationController, ReplicaSet, DaemonSet,
+        StatefulSet, CronJob
+      kubewarden/rules: |
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - daemonsets
+          - statefulsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.7
+    created: "2026-12-14T17:45:06.091399928Z"
+    description: This Policy checks if the container is exposing ssh port.
+    digest: 327b7886f87f6b12d853dcf1a3e9fca0e2f43c0ccb9bf7eb7ff9f3abe741ea93
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - pci-dss
+    name: containers-block-ssh-port
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/containers-block-ssh-port:v1.0.7
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/containers-block-ssh-port-1.0.7/containers-block-ssh-port-1.0.7.tgz
+    version: 1.0.7
+  containers-missing-security-context:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Containers Missing Security Context
+      kubewarden/mutation: "false"
+      kubewarden/resources: Deployment, Job, Pod, ReplicationController, ReplicaSet,
+        DaemonSet, StatefulSet, CronJob
+      kubewarden/rules: |
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - daemonsets
+          - statefulsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:06.392799281Z"
+    description: This Policy checks if the container is missing securityContext while
+      there is no securityContext defined on the Pod level as well. The security settings
+      that are specified on the Pod level apply to all containers in the Pod.
+    digest: 8e27e3d7ad6a015d37dc355d0356a8f21af4038e3032baaecd262d136368cacd
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - pci-dss
+    - cis-benchmark
+    - mitre-attack
+    - nist800-190
+    - gdpr
+    - default
+    name: containers-missing-security-context
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/containers-missing-security-context:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/containers-missing-security-context-1.0.6/containers-missing-security-context-1.0.6.tgz
+    version: 1.0.6
+  containers-should-not-run-in-namespace:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Containers Should Not Run In Namespace
+      kubewarden/mutation: "false"
+      kubewarden/resources: Pod, Deployment, Job, ReplicationController, ReplicaSet,
+        DaemonSet, StatefulSet, CronJob
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - daemonsets
+          - statefulsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:06.690664361Z"
+    description: This Policy ensure workloads are not running in a specified namespace.
+    digest: 51ec8563569c726d079080b283e8a6f242c5ee8d17c7f6448a409abbe0c2fe6e
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - cis-benchmark
+    - soc2-type1
+    name: containers-should-not-run-in-namespace
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/containers-should-not-run-in-namespace:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/containers-should-not-run-in-namespace-1.0.6/containers-should-not-run-in-namespace-1.0.6.tgz
+    version: 1.0.6
+  deprecated-api-versions:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Deprecated API Versions
+      kubewarden/mutation: "false"
+      kubewarden/resources: '*'
+      kubewarden/rules: |
+        - apiGroups:
+          - admissionregistration.k8s.io
+          apiVersions:
+          - v1beta1
+          resources:
+          - '*'
+          operations:
+          - CREATE
+        - apiGroups:
+          - apiextensions.k8s.io
+          apiVersions:
+          - v1beta1
+          resources:
+          - '*'
+          operations:
+          - CREATE
+        - apiGroups:
+          - apiregistration.k8s.io
+          apiVersions:
+          - v1beta1
+          resources:
+          - '*'
+          operations:
+          - CREATE
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1beta1
+          - v1beta2
+          resources:
+          - '*'
+          operations:
+          - CREATE
+        - apiGroups:
+          - audit.k8s.io
+          apiVersions:
+          - v1alpha1
+          - v1beta1
+          resources:
+          - '*'
+          operations:
+          - CREATE
+        - apiGroups:
+          - authentication.k8s.io
+          apiVersions:
+          - v1beta1
+          resources:
+          - '*'
+          operations:
+          - CREATE
+        - apiGroups:
+          - autoscaling
+          apiVersions:
+          - v2beta1
+          - v2beta2
+          resources:
+          - '*'
+          operations:
+          - CREATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1beta1
+          resources:
+          - '*'
+          operations:
+          - CREATE
+        - apiGroups:
+          - certificates.k8s.io
+          apiVersions:
+          - v1beta1
+          resources:
+          - '*'
+          operations:
+          - CREATE
+        - apiGroups:
+          - coordination.k8s.io
+          apiVersions:
+          - v1beta1
+          resources:
+          - '*'
+          operations:
+          - CREATE
+        - apiGroups:
+          - discovery.k8s.io
+          apiVersions:
+          - v1beta1
+          resources:
+          - '*'
+          operations:
+          - CREATE
+        - apiGroups:
+          - events.k8s.io
+          apiVersions:
+          - v1beta1
+          resources:
+          - '*'
+          operations:
+          - CREATE
+        - apiGroups:
+          - extensions
+          apiVersions:
+          - v1beta1
+          resources:
+          - '*'
+          operations:
+          - CREATE
+        - apiGroups:
+          - flowcontrol.apiserver.k8s.io
+          apiVersions:
+          - v1beta1
+          - v1beta2
+          - v1beta3
+          resources:
+          - '*'
+          operations:
+          - CREATE
+        - apiGroups:
+          - networking.k8s.io
+          apiVersions:
+          - v1beta1
+          resources:
+          - '*'
+          operations:
+          - CREATE
+        - apiGroups:
+          - node.k8s.io
+          apiVersions:
+          - v1beta1
+          resources:
+          - '*'
+          operations:
+          - CREATE
+        - apiGroups:
+          - policy
+          apiVersions:
+          - v1beta1
+          resources:
+          - '*'
+          operations:
+          - CREATE
+        - apiGroups:
+          - rbac.authorization.k8s.io
+          apiVersions:
+          - v1alpha1
+          - v1beta1
+          resources:
+          - '*'
+          operations:
+          - CREATE
+        - apiGroups:
+          - scheduling.k8s.io
+          apiVersions:
+          - v1alpha1
+          - v1beta1
+          resources:
+          - '*'
+          operations:
+          - CREATE
+        - apiGroups:
+          - storage.k8s.io
+          apiVersions:
+          - v1beta1
+          resources:
+          - '*'
+          operations:
+          - CREATE
+    apiVersion: v2
+    appVersion: 1.0.14
+    created: "2026-12-14T17:45:07.004304715Z"
+    description: Find deprecated and removed Kubernetes resources
+    digest: 79b19502e456f66dee46512e5a1a9e0d923348ab43dfe2485f254d3cf5ddd5df
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - compliance
+    - deprecated API
+    name: deprecated-api-versions
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/deprecated-api-versions:v1.0.14
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/deprecated-api-versions-1.0.14/deprecated-api-versions-1.0.14.tgz
+    version: 1.0.14
+  disallow-service-loadbalancer:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Disallow Service Loadbalancer
+      kubewarden/mutation: "false"
+      kubewarden/resources: Service
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - services
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.17
+    created: "2026-12-14T17:45:07.316521369Z"
+    description: A policy that prevents the creation of Service resources of type
+      `LoadBalancer`
+    digest: dbce5150ae38691094db4cc63d9943d20f054682fb88cf846a1b4fc98117ed45
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - service
+    name: disallow-service-loadbalancer
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/disallow-service-loadbalancer:v1.0.17
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/disallow-service-loadbalancer-1.0.17/disallow-service-loadbalancer-1.0.17.tgz
+    version: 1.0.17
+  disallow-service-nodeport:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Disallow Service Nodeport
+      kubewarden/mutation: "false"
+      kubewarden/resources: Service
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - services
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.10
+    created: "2026-12-14T17:45:07.618222256Z"
+    description: A policy that prevents the creation of Service resources of type
+      `NodePort`
+    digest: 1e68597b1cb5061964ffef624a5d18ea6b0582b7c97d92a6d0b5c03348f72741
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - service
+    name: disallow-service-nodeport
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/disallow-service-nodeport:v1.0.10
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/disallow-service-nodeport-1.0.10/disallow-service-nodeport-1.0.10.tgz
+    version: 1.0.10
+  echo:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Echo
+      kubewarden/mutation: "false"
+      kubewarden/resources: '*'
+      kubewarden/rules: |
+        - apiGroups:
+          - '*'
+          apiVersions:
+          - '*'
+          resources:
+          - '*'
+          operations:
+          - CREATE
+          - UPDATE
+          - DELETE
+          - CONNECT
+    apiVersion: v2
+    appVersion: 0.1.22
+    created: "2026-12-14T17:45:07.884789691Z"
+    description: A policy that echoes back Kubernetes' AdmissionReview - useful for
+      Policy Authors
+    digest: 3e4bd3ad3e95d064db7c882ece36d793d55b3deedb442b40cceb1c17ef79a88b
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - developer
+    name: echo
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/echo:v0.1.22
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/echo-0.1.22/echo-0.1.22.tgz
+    version: 0.1.22
+  env-variable-secrets-scanner:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Environment Variable Secrets Scanner
+      kubewarden/mutation: "false"
+      kubewarden/resources: Pod,Deployment,Replicaset,Statefulset,Daemonset,Replicationcontroller,Job,Cronjob
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - statefulsets
+          - daemonsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.18
+    created: "2026-12-14T17:45:08.158079685Z"
+    description: Policy that inspects env vars and rejects a request if a secret was
+      found
+    digest: 5029411219a8ad3da69f35e6c80f28908b1fb0cf87836f6aefeaa504f711007d
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - secrets
+    - api keys
+    - tokens
+    - secret leak
+    - confidential data
+    - confidential data leak
+    name: env-variable-secrets-scanner
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/env-variable-secrets-scanner:v1.0.18
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/env-variable-secrets-scanner-1.0.18/env-variable-secrets-scanner-1.0.18.tgz
+    version: 1.0.18
+  flexvolume-drivers-psp:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Flexvolume Drivers Psp
+      kubewarden/mutation: "false"
+      kubewarden/resources: Pod
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.20
+    created: "2026-12-14T17:45:08.398445425Z"
+    description: Replacement for the Kubernetes Pod Security Policy that controls
+      the allowed `flexVolume` drivers
+    digest: 20569ef376d643518e849a0d3f5069cfef282811179e32b32ba91361e29f22fb
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - psp
+    - container
+    - runtime
+    - flex volume
+    - flex
+    name: flexvolume-drivers-psp
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/flexvolume-drivers-psp:v1.0.20
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/flexvolume-drivers-psp-1.0.20/flexvolume-drivers-psp-1.0.20.tgz
+    version: 1.0.20
+  gitrepository-ignore-suffixes:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: GitRepository Ignore Suffixes
+      kubewarden/mutation: "false"
+      kubewarden/resources: GitRepository
+      kubewarden/rules: |
+        - apiGroups:
+          - source.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - gitrepositories
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:08.709856525Z"
+    description: GitRepository resources must include specific suffixes in the spec.ignore
+      field which determines the files to be ignored before making a commit.
+    digest: 49c20d2ff79230b17117bff5c1e5afbc51b0ac1f0b4357c26c12504c3b797c0f
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: gitrepository-ignore-suffixes
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/gitrepository-ignore-suffixes:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/gitrepository-ignore-suffixes-1.0.6/gitrepository-ignore-suffixes-1.0.6.tgz
+    version: 1.0.6
+  gitrepository-organization-domains:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: GitRepository Organization Domains
+      kubewarden/mutation: "false"
+      kubewarden/resources: GitRepository
+      kubewarden/rules: |
+        - apiGroups:
+          - source.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - gitrepositories
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:08.954912866Z"
+    description: GitRepository resources must only be from allowed organization domains.
+    digest: e652704a2b0f1cbec2c5fa7d464eec58ff18655de12cb88657b630d44a059cde
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: gitrepository-organization-domains
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/gitrepository-organization-domains:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/gitrepository-organization-domains-1.0.6/gitrepository-organization-domains-1.0.6.tgz
+    version: 1.0.6
+  gitrepository-specific-branch:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: GitRepository Specific Branch
+      kubewarden/mutation: "false"
+      kubewarden/resources: GitRepository
+      kubewarden/rules: |
+        - apiGroups:
+          - source.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - gitrepositories
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:09.246673277Z"
+    description: GitRepository resources must reference a specific branch, e.g. 'main'.
+    digest: 92733c6a9b8944556705b0b07c85c7a42009551c010bd7ecea9870e596adff20
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: gitrepository-specific-branch
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/gitrepository-specific-branch:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/gitrepository-specific-branch-1.0.6/gitrepository-specific-branch-1.0.6.tgz
+    version: 1.0.6
+  gitrepository-untrusted-domains:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: GitRepository Untrusted Domains
+      kubewarden/mutation: "false"
+      kubewarden/resources: GitRepository
+      kubewarden/rules: |
+        - apiGroups:
+          - source.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - gitrepositories
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:09.620604704Z"
+    description: GitRepository resources must not use targets from untrusted domains.
+    digest: 8e846db736032e55d218debb5168fd63cd9ccd2bab1e1c8c39c5ef3830181de8
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: gitrepository-untrusted-domains
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/gitrepository-untrusted-domains:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/gitrepository-untrusted-domains-1.0.6/gitrepository-untrusted-domains-1.0.6.tgz
+    version: 1.0.6
+  helm-chart-cosign-verification:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: HelmChart Cosign Verification
+      kubewarden/mutation: "false"
+      kubewarden/resources: HelmChart
+      kubewarden/rules: |
+        - apiGroups:
+          - source.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - helmcharts
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:09.899379206Z"
+    description: HelmChart objects must provide cosign verification and reference
+      a secret containing the Cosign public keys of trusted authors
+    digest: 25f1671defd01c7d2569823a7e8c9f96b5519388dcef6df0a0754029bb47a501
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: helm-chart-cosign-verification
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/helm-chart-cosign-verification:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/helm-chart-cosign-verification-1.0.6/helm-chart-cosign-verification-1.0.6.tgz
+    version: 1.0.6
+  helm-chart-values-files-format:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: HelmChart Values File Format
+      kubewarden/mutation: "false"
+      kubewarden/resources: HelmChart
+      kubewarden/rules: |
+        - apiGroups:
+          - source.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - helmcharts
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:10.162578775Z"
+    description: 'HelmChart must reference values files in the following format: ''xxx=values.yaml''.'
+    digest: 075f0be32ce8d86d3dbca1a88bb1ac6217993de86627f6fbcaacaf8e6a457a0e
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: helm-chart-values-files-format
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/helm-chart-values-files-format:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/helm-chart-values-files-format-1.0.6/helm-chart-values-files-format-1.0.6.tgz
+    version: 1.0.6
+  helm-release-max-history:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Helm Release Max History
+      kubewarden/mutation: "false"
+      kubewarden/resources: HelmRelease
+      kubewarden/rules: |
+        - apiGroups:
+          - helm.toolkit.fluxcd.io
+          apiVersions:
+          - v2
+          resources:
+          - helmreleases
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.7
+    created: "2026-12-14T17:45:10.392076629Z"
+    description: HelmRelease maxHistory cannot exceed the specified value.
+    digest: 401c4714d7412f6dc7779626efeafc96ba2f20596ae73252b77913511305aff1
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: helm-release-max-history
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/helm-release-max-history:v1.0.7
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/helm-release-max-history-1.0.7/helm-release-max-history-1.0.7.tgz
+    version: 1.0.7
+  helm-release-namespace-match:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Helm Release Namespace Match
+      kubewarden/mutation: "false"
+      kubewarden/resources: HelmRelease
+      kubewarden/rules: |
+        - apiGroups:
+          - helm.toolkit.fluxcd.io
+          apiVersions:
+          - v2
+          resources:
+          - helmreleases
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:10.681065515Z"
+    description: HelmRelease storageNamespace and targetNamespace must match.
+    digest: 2fed5749d955d2247b86483b33901bdf9cf6a984263b98f1c63ec566f6ab482f
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: helm-release-namespace-match
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/helm-release-namespace-match:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/helm-release-namespace-match-1.0.6/helm-release-namespace-match-1.0.6.tgz
+    version: 1.0.6
+  helm-release-post-renderer:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Helm Release Post Renderer
+      kubewarden/mutation: "false"
+      kubewarden/resources: HelmRelease
+      kubewarden/rules: |
+        - apiGroups:
+          - helm.toolkit.fluxcd.io
+          apiVersions:
+          - v2
+          resources:
+          - helmreleases
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:10.935602315Z"
+    description: HelmRelease must not have post-renderers enabled.
+    digest: 18161133dca267b8d2c39fe779754d46a44ebc7b6156079895a163b2a61a621c
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: helm-release-post-renderer
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/helm-release-post-renderer:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/helm-release-post-renderer-1.0.6/helm-release-post-renderer-1.0.6.tgz
+    version: 1.0.6
+  helm-release-remediation-retries:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Helm Release Remediation Retries
+      kubewarden/mutation: "false"
+      kubewarden/resources: HelmRelease
+      kubewarden/rules: |
+        - apiGroups:
+          - helm.toolkit.fluxcd.io
+          apiVersions:
+          - v2
+          resources:
+          - helmreleases
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.7
+    created: "2026-12-14T17:45:11.205150823Z"
+    description: HelmRelease remediation retries must be within the specified lower
+      and upper bounds.
+    digest: 0c74183a698fb4495aa40c05cdbd9ec6c164f5f57265b30f4465356d7f300b1f
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: helm-release-remediation-retries
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/helm-release-remediation-retries:v1.0.7
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/helm-release-remediation-retries-1.0.7/helm-release-remediation-retries-1.0.7.tgz
+    version: 1.0.7
+  helm-release-rollback:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Helm Release Rollback Should Be Disabled
+      kubewarden/mutation: "false"
+      kubewarden/resources: HelmRelease
+      kubewarden/rules: |
+        - apiGroups:
+          - helm.toolkit.fluxcd.io
+          apiVersions:
+          - v2
+          resources:
+          - helmreleases
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:11.482868403Z"
+    description: The rollback feature of a HelmRelease should be disabled.
+    digest: b5a44508a9a53e996b3a9a29cd45171279c545a76ab7d056e9dfab07745a1b4d
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: helm-release-rollback
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/helm-release-rollback:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/helm-release-rollback-1.0.6/helm-release-rollback-1.0.6.tgz
+    version: 1.0.6
+  helm-release-service-account-name:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Helm Release Service Account Name
+      kubewarden/mutation: "false"
+      kubewarden/resources: HelmRelease
+      kubewarden/rules: |
+        - apiGroups:
+          - helm.toolkit.fluxcd.io
+          apiVersions:
+          - v2
+          resources:
+          - helmreleases
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:11.745980733Z"
+    description: HelmRelease serviceAccountName must contain a value from parameters.service_account_names
+    digest: 924ec96a9fdfa4cea64bdb3a9bbf8e91a20c7c5ddb915d59b5bca32f3adf0966
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: helm-release-service-account-name
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/helm-release-service-account-name:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/helm-release-service-account-name-1.0.6/helm-release-service-account-name-1.0.6.tgz
+    version: 1.0.6
+  helm-release-storage-namespace:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Helm Release Storage Namespace
+      kubewarden/mutation: "false"
+      kubewarden/resources: HelmRelease
+      kubewarden/rules: |
+        - apiGroups:
+          - helm.toolkit.fluxcd.io
+          apiVersions:
+          - v2
+          resources:
+          - helmreleases
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:12.070050892Z"
+    description: HelmRelease storageNamespace must contain a value from storage_namespaces.
+    digest: 8a5737a1fdd1d9ff82cf0a73c04cd9d20e60c5d715a2da169f157276a99aa933
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: helm-release-storage-namespace
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/helm-release-storage-namespace:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/helm-release-storage-namespace-1.0.6/helm-release-storage-namespace-1.0.6.tgz
+    version: 1.0.6
+  helm-release-target-namespace:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Helm Release Target Namespace
+      kubewarden/mutation: "false"
+      kubewarden/resources: HelmRelease
+      kubewarden/rules: |
+        - apiGroups:
+          - helm.toolkit.fluxcd.io
+          apiVersions:
+          - v2
+          resources:
+          - helmreleases
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:12.308779564Z"
+    description: HelmRelease targetNamespace must be one of the allowed targetNamespace
+      list.
+    digest: 1476532b8931ff1368bc0cf8e2c5bc03d8b88404eb385831da82869e34b80f01
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: helm-release-target-namespace
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/helm-release-target-namespace:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/helm-release-target-namespace-1.0.6/helm-release-target-namespace-1.0.6.tgz
+    version: 1.0.6
+  helm-release-values-from-configmaps:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Helm Release Values From
+      kubewarden/mutation: "false"
+      kubewarden/resources: HelmRelease
+      kubewarden/rules: |
+        - apiGroups:
+          - helm.toolkit.fluxcd.io
+          apiVersions:
+          - v2
+          resources:
+          - helmreleases
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:12.578157688Z"
+    description: HelmRelease valuesFrom must use correctly configured ConfigMaps.
+    digest: 8de3fa0c4825ebc1a2f972a9c9362064e07c146aed12220686ae390ab791a6ed
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: helm-release-values-from-configmaps
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/helm-release-values-from-configmaps:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/helm-release-values-from-configmaps-1.0.6/helm-release-values-from-configmaps-1.0.6.tgz
+    version: 1.0.6
+  helm-repo-type:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Helm Repo Type Should Be OCI
+      kubewarden/mutation: "false"
+      kubewarden/resources: HelmRepository
+      kubewarden/rules: |
+        - apiGroups:
+          - source.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - helmrepositories
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:12.834796659Z"
+    description: The type of a Helm repository should be OCI.
+    digest: 7a5251550a393ffbd0d8c4440446c5cc4fd74c41294a94397d79cca3aa92c524
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: helm-repo-type
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/helm-repo-type:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/helm-repo-type-1.0.6/helm-repo-type-1.0.6.tgz
+    version: 1.0.6
+  helm-repo-url:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Helm Repo URL Should Be in Organisation Domain
+      kubewarden/mutation: "false"
+      kubewarden/resources: HelmRepository
+      kubewarden/rules: |
+        - apiGroups:
+          - source.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - helmrepositories
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:13.091853163Z"
+    description: The URL of a Helm repository should only be from the specified organisation
+      domain.
+    digest: 14ad475793cdb3b7159f8324d1b4b2cbfbfa6aae021388afdbc44e73202ae8b3
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: helm-repo-url
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/helm-repo-url:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/helm-repo-url-1.0.6/helm-repo-url-1.0.6.tgz
+    version: 1.0.6
+  high-risk-service-account:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: High Risk Service Account
+      kubewarden/mutation: "false"
+      kubewarden/resources: Pod
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - statefulsets
+          - daemonsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 0.1.12
+    created: "2026-12-14T17:45:13.654195918Z"
+    description: Policy to prevent the usage of serviceaccount with too many permissions
+    digest: 4acc46c6aafe98701283342597a191488ccceba1093a1de1188af7e3190177bf
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - pod
+    - security
+    - serviceaccount
+    name: high-risk-service-account
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/high-risk-service-account:v0.1.12
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/high-risk-service-account-0.1.12/high-risk-service-account-0.1.12.tgz
+    version: 0.1.12
+  host-namespaces-psp:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Host Namespaces PSP
+      kubewarden/mutation: "false"
+      kubewarden/resources: Pod
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - statefulsets
+          - daemonsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.1.14
+    created: "2026-12-14T17:45:13.945390517Z"
+    description: A Kubewarden policy that controls the usage of host namespaces
+    digest: ca434695ddfc06aae3957fd3a63458f02af78fd1200a553e3c18025a0299ad5b
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - psp
+    - container
+    - network
+    name: host-namespaces-psp
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/host-namespaces-psp:v1.1.14
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/host-namespaces-psp-1.1.14/host-namespaces-psp-1.1.14.tgz
+    version: 1.1.14
+  hostpaths-psp:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Hostpaths PSP
+      kubewarden/mutation: "false"
+      kubewarden/resources: Pod
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - statefulsets
+          - daemonsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.1.13
+    created: "2026-12-14T17:45:14.224331599Z"
+    description: A Pod Security Policy that controls usage of hostPath volumes
+    digest: 83dd782692520e9f1e7807f1ebe7b558393c3be95cd5101c824d0cd36e9ce88c
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - psp
+    - hostpaths
+    - pod
+    name: hostpaths-psp
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/hostpaths-psp:v1.1.13
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/hostpaths-psp-1.1.13/hostpaths-psp-1.1.13.tgz
+    version: 1.1.13
+  image-cve-policy:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/contextAwareResources: |
+        - apiVersion: storage.sbomscanner.kubewarden.io/v1alpha1
+          kind: VulnerabilityReport
+      kubewarden/displayName: image-cve
+      kubewarden/mutation: "false"
+      kubewarden/resources: Pod, ReplicaSet, Deployment, DaemonSet, StatefulSet, Job,
+        CronJob
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - statefulsets
+          - daemonsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 0.6.7
+    created: "2026-12-14T17:45:14.5268871Z"
+    description: Validate workloads based on the vulnerabilities of the images they
+      make use of
+    digest: 6c3abd31a53eb46d637aefe1f887e61776b5fd4945c7e16e3532a1906d986543
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - pod
+    - cool policy
+    - kubewarden
+    name: image-cve-policy
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/image-cve-policy:v0.6.7
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/image-cve-policy-0.6.7/image-cve-policy-0.6.7.tgz
+    version: 0.6.7
+  ingress-policy:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Ingress Policy
+      kubewarden/mutation: "false"
+      kubewarden/resources: Ingress
+      kubewarden/rules: |
+        - apiGroups:
+          - networking.k8s.io
+          apiVersions:
+          - v1
+          resources:
+          - ingresses
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.14
+    created: "2026-12-14T17:45:14.793480899Z"
+    description: Enforce requirements on Ingress resources
+    digest: fa81e2b427e832add61aac069afcb20961925589e9ef5d2c86fa9d73f3172b26
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - ingress
+    name: ingress-policy
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/ingress:v1.0.14
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/ingress-policy-1.0.14/ingress-policy-1.0.14.tgz
+    version: 1.0.14
+  ingress-unique-host:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/contextAwareResources: |
+        - apiVersion: networking.k8s.io/v1
+          kind: Ingress
+      kubewarden/displayName: Unique Ingress host
+      kubewarden/mutation: "false"
+      kubewarden/resources: Ingress
+      kubewarden/rules: |
+        - apiGroups:
+          - networking.k8s.io
+          apiVersions:
+          - v1
+          resources:
+          - ingresses
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.15
+    created: "2026-12-14T17:45:15.092074333Z"
+    description: Requires all Ingress rule hosts to be unique
+    digest: 55b6a8aa4155fcaa27a60e52d77dae9952b203d8697164de33f9ca148b3fa8f1
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - ingress
+    - kubewarden
+    name: ingress-unique-host
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/unique-ingress-policy:v1.0.15
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/ingress-unique-host-1.0.15/ingress-unique-host-1.0.15.tgz
+    version: 1.0.15
+  istio-gateway-approved-hosts:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Istio Gateway Approved Hosts
+      kubewarden/mutation: "false"
+      kubewarden/resources: Gateway
+      kubewarden/rules: |
+        - apiGroups:
+          - networking.istio.io
+          apiVersions:
+          - v1
+          resources:
+          - gateways
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:15.436259734Z"
+    description: '### Istio Gateway Approved Hosts This ensures you are only serving
+      traffic for approved hostnames.'
+    digest: 3c45e4b6d6a0f21c0e05868f96e093dfe0c16cc06fc5a96080382b5fbd640266
+    home: https://github.com/rancher/suse-security-policies
+    name: istio-gateway-approved-hosts
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/istio-gateway-approved-hosts:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/istio-gateway-approved-hosts-1.0.6/istio-gateway-approved-hosts-1.0.6.tgz
+    version: 1.0.6
+  istio-injected-namespaces:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Istio Injected Namespaces
+      kubewarden/mutation: "false"
+      kubewarden/resources: Namespace
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - namespaces
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:15.69218024Z"
+    description: '# Istio-Injected Namespaces Specify namespaces you would like to
+      be labeld with `istio-injected: enabled`. Namespaces with this label with automatically
+      deploy a Istio sidecar with each pod.'
+    digest: b6c0be07e805fc6cc5fdb42783f8aae6df43228cf1054e317797162c742e89c7
+    home: https://github.com/rancher/suse-security-policies
+    name: istio-injected-namespaces
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/istio-injected-namespaces:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/istio-injected-namespaces-1.0.6/istio-injected-namespaces-1.0.6.tgz
+    version: 1.0.6
+  kustomization-decryption-provider:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Kustomization Decryption Provider
+      kubewarden/mutation: "false"
+      kubewarden/resources: Kustomization
+      kubewarden/rules: |
+        - apiGroups:
+          - kustomize.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - kustomizations
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:15.979531784Z"
+    description: Spec.decryption.provider must be set to one of decryption_providers.
+    digest: 6be9edcb4b406079c495ec1f11e3ba506b85eca97ec53ed64311364becbdfce0
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: kustomization-decryption-provider
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/kustomization-decryption-provider:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/kustomization-decryption-provider-1.0.6/kustomization-decryption-provider-1.0.6.tgz
+    version: 1.0.6
+  kustomization-excluded-paths:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Kustomization Excluded Paths
+      kubewarden/mutation: "false"
+      kubewarden/resources: Kustomization
+      kubewarden/rules: |
+        - apiGroups:
+          - kustomize.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - kustomizations
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:16.277938019Z"
+    description: spec.path cannot be one of excludedPathsList[]
+    digest: a4e8cab8a46993133fc3b215a35143adba1e64ab27755d234e99f0bdc982f39f
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: kustomization-excluded-paths
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/kustomization-excluded-paths:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/kustomization-excluded-paths-1.0.6/kustomization-excluded-paths-1.0.6.tgz
+    version: 1.0.6
+  kustomization-image-tag-standards:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Kustomization Image Tag Standards
+      kubewarden/mutation: "false"
+      kubewarden/resources: Kustomization
+      kubewarden/rules: |
+        - apiGroups:
+          - kustomize.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - kustomizations
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:16.556029646Z"
+    description: spec.Images must comply with image tag/semver reference standards.
+    digest: c9d08f7c05d4d25f5211063055d8b4bb13aaa9019d8eab5c230d012e5b0c0d76
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: kustomization-image-tag-standards
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/kustomization-image-tag-standards:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/kustomization-image-tag-standards-1.0.6/kustomization-image-tag-standards-1.0.6.tgz
+    version: 1.0.6
+  kustomization-images-requirement:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Kustomization Images Requirement
+      kubewarden/mutation: "false"
+      kubewarden/resources: Kustomization
+      kubewarden/rules: |
+        - apiGroups:
+          - kustomize.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - kustomizations
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:16.818859797Z"
+    description: The 'spec.images' field in a Kustomization object must be enabled
+      or disabled based on the policy input images_required.
+    digest: 11fcfd935f9ef00875c5a8dce507380b2fcd7be644e5ac33485f572eab094a63
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: kustomization-images-requirement
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/kustomization-images-requirement:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/kustomization-images-requirement-1.0.6/kustomization-images-requirement-1.0.6.tgz
+    version: 1.0.6
+  kustomization-patches-requirement:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Kustomization Patches
+      kubewarden/mutation: "false"
+      kubewarden/resources: Kustomization
+      kubewarden/rules: |
+        - apiGroups:
+          - kustomize.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - kustomizations
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:17.067538133Z"
+    description: Kustomization patches should be enabled or disabled based on input.
+    digest: 65ef8586057f2d29554d64c802249d2b24b79c7a494061a7ac3e486b65cf42fb
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: kustomization-patches-requirement
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/kustomization-patches-requirement:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/kustomization-patches-requirement-1.0.6/kustomization-patches-requirement-1.0.6.tgz
+    version: 1.0.6
+  kustomization-prune:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Kustomization Prune
+      kubewarden/mutation: "false"
+      kubewarden/resources: Kustomization
+      kubewarden/rules: |
+        - apiGroups:
+          - kustomize.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - kustomizations
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:17.357261153Z"
+    description: The 'spec.prune' field in the Kustomization object must be set according
+      to the input parameter 'prune'.
+    digest: 7d41ba95eea024ca1907f2299aff2c734958e0eac009fae2bf77f3e197670449
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: kustomization-prune
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/kustomization-prune:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/kustomization-prune-1.0.6/kustomization-prune-1.0.6.tgz
+    version: 1.0.6
+  kustomization-target-namespace:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Kustomization Target Namespace
+      kubewarden/mutation: "false"
+      kubewarden/resources: Kustomization
+      kubewarden/rules: |
+        - apiGroups:
+          - kustomize.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - kustomizations
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.7
+    created: "2026-12-14T17:45:17.635048724Z"
+    description: Kustomization targetNamespace must be one of the allowed targetNamespace
+      list.
+    digest: c2050b1adf317c4376929a72f614f732a43c4d4b419c81927e43c53ed1736302
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: kustomization-target-namespace
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/kustomization-target-namespace:v1.0.7
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/kustomization-target-namespace-1.0.7/kustomization-target-namespace-1.0.7.tgz
+    version: 1.0.7
+  kustomization-var-substitution:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Kustomization Var Substitution
+      kubewarden/mutation: "false"
+      kubewarden/resources: Kustomization
+      kubewarden/rules: |
+        - apiGroups:
+          - kustomize.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - kustomizations
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:17.861489718Z"
+    description: The property 'spec.postBuild.substitute.var_substitution_enabled'
+      must be disabled.
+    digest: 24d953c160eafa57e9162093faf7b2dcbce9efda348f2b47cb180dca53457bb1
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: kustomization-var-substitution
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/kustomization-var-substitution:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/kustomization-var-substitution-1.0.6/kustomization-var-substitution-1.0.6.tgz
+    version: 1.0.6
+  kyverno-dsl:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Kyverno DSL policy
+      kubewarden/mutation: "false"
+      kubewarden/resources: Pod
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 0.1.14
+    created: "2026-12-14T17:45:18.113356852Z"
+    description: An experimental Kubewarden policy that runs Kyverno policies
+    digest: 9ffdf824fd19e3d6caf9a84549a4784cc5541448bb3ee7ba1835b64255dccbe2
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - psp
+    - container
+    - runtime
+    name: kyverno-dsl
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/kyverno-dsl:v0.1.14
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/kyverno-dsl-0.1.14/kyverno-dsl-0.1.14.tgz
+    version: 0.1.14
+  labels:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Labels
+      kubewarden/mutation: "false"
+      kubewarden/resources: '*'
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - statefulsets
+          - daemonsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 0.1.13
+    created: "2026-12-14T17:45:18.376917109Z"
+    description: A policy that validates labels of Kubernetes' resources
+    digest: fda89137c585a6c533c7b055b5028b62d22c3c57e6cd9485bc372d03ecbd5d51
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - labels
+    name: labels
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/labels:v0.1.13
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/labels-0.1.13/labels-0.1.13.tgz
+    version: 0.1.13
+  metadata-missing-label-and-value:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Metadata Missing Label And Value
+      kubewarden/mutation: "false"
+      kubewarden/resources: DaemonSet, Deployment, Job, StatefulSet
+      kubewarden/rules: |
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - daemonsets
+          - deployments
+          - statefulsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:18.641398624Z"
+    description: 'Custom labels can help enforce organizational standards for each
+      artifact deployed. This Policy ensures a key and value are set in the entity''s
+      `metadata.labels` path. The Policy detects the presence of the following:   ###
+      label A label key of your choosing.   ### value A label value of your choosing.'
+    digest: 34eb50ea59b472a943db64575a7178824a7e89449a6289ed953de56b2c0169f3
+    home: https://github.com/rancher/suse-security-policies
+    name: metadata-missing-label-and-value
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/metadata-missing-label-and-value:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/metadata-missing-label-and-value-1.0.6/metadata-missing-label-and-value-1.0.6.tgz
+    version: 1.0.6
+  missing-kubernetes-app-component-label:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Missing Kubernetes App Component Label
+      kubewarden/mutation: "false"
+      kubewarden/resources: Deployment, Job, ReplicationController, ReplicaSet, DaemonSet,
+        StatefulSet, CronJob
+      kubewarden/rules: |
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - daemonsets
+          - statefulsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:18.927275174Z"
+    description: 'Custom labels can help enforce organizational standards for each
+      artifact deployed. This Policy ensure a custom label key is set in the entity''s
+      `metadata`. The Policy detects the presence of the following:   ### owner A
+      label key of `owner` will help identify who the owner of this entity is.   ###
+      app.kubernetes.io/name The name of the application   ### app.kubernetes.io/instance
+      A unique name identifying the instance of an application     ### app.kubernetes.io/version
+      The current version of the application (e.g., a semantic version, revision hash,
+      etc.)  ### app.kubernetes.io/part-of The name of a higher level application
+      this one is part of   ### app.kubernetes.io/managed-by The tool being used to
+      manage the operation of an application   ### app.kubernetes.io/created-by The
+      controller/user who created this resource'
+    digest: 0afef406961ac50b9771642c04928c75bc08d775bc04b7d4296c5db7f3031668
+    home: https://github.com/rancher/suse-security-policies
+    name: missing-kubernetes-app-component-label
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/missing-kubernetes-app-component-label:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/missing-kubernetes-app-component-label-1.0.6/missing-kubernetes-app-component-label-1.0.6.tgz
+    version: 1.0.6
+  missing-kubernetes-app-created-by-label:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Missing Kubernetes App Created By Label
+      kubewarden/mutation: "false"
+      kubewarden/resources: Deployment, Job, ReplicationController, ReplicaSet, DaemonSet,
+        StatefulSet, CronJob
+      kubewarden/rules: |
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - daemonsets
+          - statefulsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:19.146693162Z"
+    description: 'Custom labels can help enforce organizational standards for each
+      artifact deployed. This Policy ensure a custom label key is set in the entity''s
+      `metadata`. The Policy detects the presence of the following:   ### owner A
+      label key of `owner` will help identify who the owner of this entity is.   ###
+      app.kubernetes.io/name The name of the application   ### app.kubernetes.io/instance
+      A unique name identifying the instance of an application     ### app.kubernetes.io/version
+      The current version of the application (e.g., a semantic version, revision hash,
+      etc.)  ### app.kubernetes.io/part-of The name of a higher level application
+      this one is part of   ### app.kubernetes.io/managed-by The tool being used to
+      manage the operation of an application   ### app.kubernetes.io/created-by The
+      controller/user who created this resource'
+    digest: 10a4b8e23908eb2cbee0732a84d91ef8619b762e2de17afd422fae962fc90ca5
+    home: https://github.com/rancher/suse-security-policies
+    name: missing-kubernetes-app-created-by-label
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/missing-kubernetes-app-created-by-label:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/missing-kubernetes-app-created-by-label-1.0.6/missing-kubernetes-app-created-by-label-1.0.6.tgz
+    version: 1.0.6
+  missing-kubernetes-app-instance-label:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Missing Kubernetes App Instance Label
+      kubewarden/mutation: "false"
+      kubewarden/resources: Deployment, Job, ReplicationController, ReplicaSet, DaemonSet,
+        StatefulSet, CronJob
+      kubewarden/rules: |
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - daemonsets
+          - statefulsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:19.376953086Z"
+    description: 'Custom labels can help enforce organizational standards for each
+      artifact deployed. This Policy ensure a custom label key is set in the entity''s
+      `metadata`. The Policy detects the presence of the following:   ### owner A
+      label key of `owner` will help identify who the owner of this entity is.   ###
+      app.kubernetes.io/name The name of the application   ### app.kubernetes.io/instance
+      A unique name identifying the instance of an application     ### app.kubernetes.io/version
+      The current version of the application (e.g., a semantic version, revision hash,
+      etc.)  ### app.kubernetes.io/part-of The name of a higher level application
+      this one is part of   ### app.kubernetes.io/managed-by The tool being used to
+      manage the operation of an application   ### app.kubernetes.io/created-by The
+      controller/user who created this resource'
+    digest: 9622dc57f5ce762baeb86b7e2004e8593219d46df08192ca09fac0ca3dbe4c41
+    home: https://github.com/rancher/suse-security-policies
+    name: missing-kubernetes-app-instance-label
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/missing-kubernetes-app-instance-label:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/missing-kubernetes-app-instance-label-1.0.6/missing-kubernetes-app-instance-label-1.0.6.tgz
+    version: 1.0.6
+  missing-kubernetes-app-label:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Missing Kubernetes App Label
+      kubewarden/mutation: "false"
+      kubewarden/resources: Deployment, Job, ReplicationController, ReplicaSet, DaemonSet,
+        StatefulSet, CronJob
+      kubewarden/rules: |
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - daemonsets
+          - statefulsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:19.658122769Z"
+    description: 'Custom labels can help enforce organizational standards for each
+      artifact deployed. This Policy ensure a custom label key is set in the entity''s
+      `metadata`. The Policy detects the presence of the following:   ### owner A
+      label key of `owner` will help identify who the owner of this entity is.   ###
+      app.kubernetes.io/name The name of the application   ### app.kubernetes.io/instance
+      A unique name identifying the instance of an application     ### app.kubernetes.io/version
+      The current version of the application (e.g., a semantic version, revision hash,
+      etc.)  ### app.kubernetes.io/part-of The name of a higher level application
+      this one is part of   ### app.kubernetes.io/managed-by The tool being used to
+      manage the operation of an application   ### app.kubernetes.io/created-by The
+      controller/user who created this resource'
+    digest: f4b243a9430c7bb97888aa6fd998514f883e31c5e9afc048f1db8d80ef7aee66
+    home: https://github.com/rancher/suse-security-policies
+    name: missing-kubernetes-app-label
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/missing-kubernetes-app-label:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/missing-kubernetes-app-label-1.0.6/missing-kubernetes-app-label-1.0.6.tgz
+    version: 1.0.6
+  missing-kubernetes-app-managed-by-label:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Missing Kubernetes App Managed By Label
+      kubewarden/mutation: "false"
+      kubewarden/resources: Deployment, Job, ReplicationController, ReplicaSet, DaemonSet,
+        StatefulSet, CronJob
+      kubewarden/rules: |
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - daemonsets
+          - statefulsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:19.960906986Z"
+    description: 'Custom labels can help enforce organizational standards for each
+      artifact deployed. This Policy ensure a custom label key is set in the entity''s
+      `metadata`. The Policy detects the presence of the following:   ### owner A
+      label key of `owner` will help identify who the owner of this entity is.   ###
+      app.kubernetes.io/name The name of the application   ### app.kubernetes.io/instance
+      A unique name identifying the instance of an application     ### app.kubernetes.io/version
+      The current version of the application (e.g., a semantic version, revision hash,
+      etc.)  ### app.kubernetes.io/part-of The name of a higher level application
+      this one is part of   ### app.kubernetes.io/managed-by The tool being used to
+      manage the operation of an application   ### app.kubernetes.io/created-by The
+      controller/user who created this resource'
+    digest: 473b7ef42266efa7a1ee06a7c2202fc45354f2eee2f76b061bfa40222334d892
+    home: https://github.com/rancher/suse-security-policies
+    name: missing-kubernetes-app-managed-by-label
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/missing-kubernetes-app-managed-by-label:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/missing-kubernetes-app-managed-by-label-1.0.6/missing-kubernetes-app-managed-by-label-1.0.6.tgz
+    version: 1.0.6
+  missing-kubernetes-app-part-of-label:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Missing Kubernetes App Part Of Label
+      kubewarden/mutation: "false"
+      kubewarden/resources: Deployment, Job, ReplicationController, ReplicaSet, DaemonSet,
+        StatefulSet, CronJob
+      kubewarden/rules: |
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - daemonsets
+          - statefulsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:20.201967804Z"
+    description: 'Custom labels can help enforce organizational standards for each
+      artifact deployed. This Policy ensure a custom label key is set in the entity''s
+      `metadata`. The Policy detects the presence of the following:   ### owner A
+      label key of `owner` will help identify who the owner of this entity is.   ###
+      app.kubernetes.io/name The name of the application   ### app.kubernetes.io/instance
+      A unique name identifying the instance of an application     ### app.kubernetes.io/version
+      The current version of the application (e.g., a semantic version, revision hash,
+      etc.)  ### app.kubernetes.io/part-of The name of a higher level application
+      this one is part of   ### app.kubernetes.io/managed-by The tool being used to
+      manage the operation of an application   ### app.kubernetes.io/created-by The
+      controller/user who created this resource'
+    digest: 476e970b07839ae860973a61b54c868885a92f4f47929e8d80f120a7c5448724
+    home: https://github.com/rancher/suse-security-policies
+    name: missing-kubernetes-app-part-of-label
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/missing-kubernetes-app-part-of-label:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/missing-kubernetes-app-part-of-label-1.0.6/missing-kubernetes-app-part-of-label-1.0.6.tgz
+    version: 1.0.6
+  missing-kubernetes-app-version-label:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Missing Kubernetes App Version Label
+      kubewarden/mutation: "false"
+      kubewarden/resources: Deployment, Job, ReplicationController, ReplicaSet, DaemonSet,
+        StatefulSet, CronJob
+      kubewarden/rules: |
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - daemonsets
+          - statefulsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:20.483313412Z"
+    description: 'Custom labels can help enforce organizational standards for each
+      artifact deployed. This Policy ensure a custom label key is set in the entity''s
+      `metadata`. The Policy detects the presence of the following:   ### owner A
+      label key of `owner` will help identify who the owner of this entity is.   ###
+      app.kubernetes.io/name The name of the application   ### app.kubernetes.io/instance
+      A unique name identifying the instance of an application     ### app.kubernetes.io/version
+      The current version of the application (e.g., a semantic version, revision hash,
+      etc.)  ### app.kubernetes.io/part-of The name of a higher level application
+      this one is part of   ### app.kubernetes.io/managed-by The tool being used to
+      manage the operation of an application   ### app.kubernetes.io/created-by The
+      controller/user who created this resource'
+    digest: d7512d9632baf79b23db020294b886d0ae93d30e3d830db3536c8124902eb952
+    home: https://github.com/rancher/suse-security-policies
+    name: missing-kubernetes-app-version-label
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/missing-kubernetes-app-version-label:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/missing-kubernetes-app-version-label-1.0.6/missing-kubernetes-app-version-label-1.0.6.tgz
+    version: 1.0.6
+  missing-owner-label:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Missing Owner Label
+      kubewarden/mutation: "false"
+      kubewarden/resources: Deployment, Job, ReplicationController, ReplicaSet, DaemonSet,
+        StatefulSet, CronJob
+      kubewarden/rules: |
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - daemonsets
+          - statefulsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:20.817021219Z"
+    description: 'Custom labels can help enforce organizational standards for each
+      artifact deployed. This Policy ensure a custom label key is set in the entity''s
+      `metadata`. The Policy detects the presence of the following:   ### owner A
+      label key of `owner` will help identify who the owner of this entity is.   ###
+      app.kubernetes.io/name The name of the application   ### app.kubernetes.io/instance
+      A unique name identifying the instance of an application     ### app.kubernetes.io/version
+      The current version of the application (e.g., a semantic version, revision hash,
+      etc.)  ### app.kubernetes.io/part-of The name of a higher level application
+      this one is part of   ### app.kubernetes.io/managed-by The tool being used to
+      manage the operation of an application   ### app.kubernetes.io/created-by The
+      controller/user who created this resource'
+    digest: d5f08069fe88bba3190d9f55bd84c1477abf209a7e07f2dad8e8a91172f4d077
+    home: https://github.com/rancher/suse-security-policies
+    name: missing-owner-label
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/missing-owner-label:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/missing-owner-label-1.0.6/missing-owner-label-1.0.6.tgz
+    version: 1.0.6
+  namespace-label-propagator-policy:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/contextAwareResources: |
+        - apiVersion: v1
+          kind: Namespace
+      kubewarden/displayName: Namespace label propagator
+      kubewarden/mutation: "true"
+      kubewarden/resources: Pod, ReplicationController, Deployment, ReplicaSet, StatefulSet,
+        DaemonSet, Job, CronJob
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - statefulsets
+          - daemonsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.15
+    created: "2026-12-14T17:45:21.075754367Z"
+    description: Kubewarden policy designed to automatically propagate labels defined
+      in a Kubernetes namespace to the associated resources within that namespace
+    digest: 2a541f10a6bf6509c5348881253a0c273e23855db3e4cdfeaf79636b1bd96553
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - policy
+    - kubewarden
+    - namespace
+    - label
+    name: namespace-label-propagator-policy
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/namespace-label-propagator:v1.0.15
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/namespace-label-propagator-policy-1.0.15/namespace-label-propagator-policy-1.0.15.tgz
+    version: 1.0.15
+  namespace-pod-quota:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Namespace Pod Quota
+      kubewarden/mutation: "false"
+      kubewarden/resources: ResourceQuota
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - resourcequotas
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.7
+    created: "2026-12-14T17:45:21.301788699Z"
+    description: When using a pod quota ensure setting the proper value for the quantity
+      of pods you wish to have in your namespace.
+    digest: 4dc25f9df5d6cc927a5bd7f85034234268538d3d20ae6fdae02a6834816f8a54
+    home: https://github.com/rancher/suse-security-policies
+    name: namespace-pod-quota
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/namespace-pod-quota:v1.0.7
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/namespace-pod-quota-1.0.7/namespace-pod-quota-1.0.7.tgz
+    version: 1.0.7
+  namespace-resources-limitrange:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Namespace Resources Limitrange
+      kubewarden/mutation: "false"
+      kubewarden/resources: LimitRange
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - limitranges
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:21.5205115Z"
+    description: 'When setting up default CPU and Memory values for your namespace,
+      this policy will check if both requests and limits are set. This policy checks
+      for the following:  | Resource Setting | Resource Type  | |---|---| |  default
+      | cpu  | |  default  | memory  | |  defaultRequest |  cpu | |  defaultRequest
+      | memory  | |  min | memory  | |  min | cpu  | |  max | cpu | |  max | memory  |'
+    digest: 7c21948db44ab8645ab036a0245aba8dbfc0655120769f480ca38901b0a85621
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - soc2-type1
+    name: namespace-resources-limitrange
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/namespace-resources-limitrange:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/namespace-resources-limitrange-1.0.6/namespace-resources-limitrange-1.0.6.tgz
+    version: 1.0.6
+  network-allow-egress-traffic-from-namespace-to-another:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Network Allow Egress Traffic From Namespace To Another
+      kubewarden/mutation: "false"
+      kubewarden/resources: NetworkPolicy
+      kubewarden/rules: |
+        - apiGroups:
+          - networking.k8s.io
+          apiVersions:
+          - v1
+          resources:
+          - networkpolicies
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:21.8294818Z"
+    description: If you are using a CNI that allows for Network Policies, you can
+      use this Policy to allow Egress traffic from one namespace to another.  By default,
+      if no policies exist in a namespace, then all ingress and egress traffic is
+      allowed to and from pods in that namespace.
+    digest: 9d86b2d7efff9476cc7ac6ace8659d4807d59e8eca13ab6a0e4e01e05d77431b
+    home: https://github.com/rancher/suse-security-policies
+    name: network-allow-egress-traffic-from-namespace-to-another
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/network-allow-egress-traffic-from-namespace-to-another:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/network-allow-egress-traffic-from-namespace-to-another-1.0.6/network-allow-egress-traffic-from-namespace-to-another-1.0.6.tgz
+    version: 1.0.6
+  network-allow-ingress-traffic-from-namespace-to-another:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Network Allow Ingress Traffic From Namespace To Another
+      kubewarden/mutation: "false"
+      kubewarden/resources: NetworkPolicy
+      kubewarden/rules: |
+        - apiGroups:
+          - networking.k8s.io
+          apiVersions:
+          - v1
+          resources:
+          - networkpolicies
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:22.088378818Z"
+    description: If you are using a CNI that allows for Network Policies, you can
+      use this Policy to allow Ingress traffic from one namespace to another.  By
+      default, if no policies exist in a namespace, then all ingress and egress traffic
+      is allowed to and from pods in that namespace.
+    digest: 626d6469d60ed01e238a16279c27c4dad39f793fd705367f6a73d8fd1917a1a4
+    home: https://github.com/rancher/suse-security-policies
+    name: network-allow-ingress-traffic-from-namespace-to-another
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/network-allow-ingress-traffic-from-namespace-to-another:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/network-allow-ingress-traffic-from-namespace-to-another-1.0.6/network-allow-ingress-traffic-from-namespace-to-another-1.0.6.tgz
+    version: 1.0.6
+  network-block-all-ingress-traffic-to-namespace-from-cidr-block:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Network Block All Ingress Traffic To Namespace From
+        CIDR Block
+      kubewarden/mutation: "false"
+      kubewarden/resources: NetworkPolicy
+      kubewarden/rules: |
+        - apiGroups:
+          - networking.k8s.io
+          apiVersions:
+          - v1
+          resources:
+          - networkpolicies
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:22.341990934Z"
+    description: If you are using a CNI that allows for Network Policies, you can
+      use this Policy to block all Egress traffic from a specified namespace to a
+      CIDR block of IP addresses.   By default, if no policies exist in a namespace,
+      then all ingress and egress traffic is allowed to and from pods in that namespace.
+    digest: 275df01e19bbce8c9d3f0e587c599841c2685417c97a68269e77ddc24b4e9d38
+    home: https://github.com/rancher/suse-security-policies
+    name: network-block-all-ingress-traffic-to-namespace-from-cidr-block
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/network-block-all-ingress-traffic-to-namespace-from-cidr-block:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/network-block-all-ingress-traffic-to-namespace-from-cidr-block-1.0.6/network-block-all-ingress-traffic-to-namespace-from-cidr-block-1.0.6.tgz
+    version: 1.0.6
+  ns-policyserver-mapper:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/contextAwareResources: |
+        - apiVersion: v1
+          kind: Namespace
+      kubewarden/displayName: Namespace to PolicyServer mapper
+      kubewarden/mutation: "true"
+      kubewarden/resources: AdmissionPolicy,AdmissionPolicyGroup
+      kubewarden/rules: |
+        - apiGroups:
+          - policies.kubewarden.io
+          apiVersions:
+          - v1
+          resources:
+          - admissionpolicies
+          - admissionpolicygroups
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 0.1.6
+    created: "2026-12-14T17:45:22.656418212Z"
+    description: Mutates AdmissionPolicy and AdmissionPolicyGroup resources to enforce
+      the PolicyServer they run on. The target PolicyServer is read from the `admission.kubewarden.io/policy-server`
+      label of the Namespace where the policy is being created or updated. Requests
+      are rejected when the label is absent, preventing policies from being scheduled
+      on an unintended PolicyServer.
+    digest: ff7611726f222b9ec23d77a20b71ad7a9e368a9c1e0494a45a3b364a16066409
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - namespace
+    - policies
+    - policyserver
+    - admissionpolicy
+    - admissionpolicygroup
+    name: ns-policyserver-mapper
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/ns-policyserver-mapper:v0.1.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/ns-policyserver-mapper-0.1.6/ns-policyserver-mapper-0.1.6.tgz
+    version: 0.1.6
+  ocirepository-cosign-verification:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: OCIRepository Cosign Verification
+      kubewarden/mutation: "false"
+      kubewarden/resources: OCIRepository
+      kubewarden/rules: |
+        - apiGroups:
+          - source.toolkit.fluxcd.io
+          apiVersions:
+          - v1beta2
+          resources:
+          - ocirepositories
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:22.910987291Z"
+    description: OCIRepository resources must provide Cosign verification and reference
+      a specific key.
+    digest: 89ffeffc20b6e6e8560ccc2340eb7254cb5d95c83cd32e89a16ac426dde27821
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: ocirepository-cosign-verification
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/ocirepository-cosign-verification:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/ocirepository-cosign-verification-1.0.6/ocirepository-cosign-verification-1.0.6.tgz
+    version: 1.0.6
+  ocirepository-ignore-suffixes:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: OCIRepository Ignore Suffixes
+      kubewarden/mutation: "false"
+      kubewarden/resources: OCIRepository
+      kubewarden/rules: |
+        - apiGroups:
+          - source.toolkit.fluxcd.io
+          apiVersions:
+          - v1beta2
+          resources:
+          - ocirepositories
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:23.140048902Z"
+    description: OCIRepository resources must include specific suffixes in the spec.ignore
+      field which determines the files to be ignored before making a commit..
+    digest: 248b564a98a774c5c62f5f688e84a08f9a780c8256dbf64ea43d4e33c4095e5e
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    - oci
+    - suffixes
+    name: ocirepository-ignore-suffixes
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/ocirepository-ignore-suffixes:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/ocirepository-ignore-suffixes-1.0.6/ocirepository-ignore-suffixes-1.0.6.tgz
+    version: 1.0.6
+  ocirepository-layer-selector:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: OCIRepository Layer Selector
+      kubewarden/mutation: "false"
+      kubewarden/resources: OCIRepository
+      kubewarden/rules: |
+        - apiGroups:
+          - source.toolkit.fluxcd.io
+          apiVersions:
+          - v1beta2
+          resources:
+          - ocirepositories
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:23.493351079Z"
+    description: OCIRepository layer selector must only reference predefined media/operation
+      type.
+    digest: 9ea8429437164a83718174d28d7ebbf039ea738dc0276a49d48d135fb551afa3
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: ocirepository-layer-selector
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/ocirepository-layer-selector:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/ocirepository-layer-selector-1.0.6/ocirepository-layer-selector-1.0.6.tgz
+    version: 1.0.6
+  ocirepository-not-latest:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: OCIRepository Not Latest Tag
+      kubewarden/mutation: "false"
+      kubewarden/resources: OCIRepository
+      kubewarden/rules: |
+        - apiGroups:
+          - source.toolkit.fluxcd.io
+          apiVersions:
+          - v1beta2
+          resources:
+          - ocirepositories
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:23.757325155Z"
+    description: OCIRepository resources must not use 'latest' as a tag reference.
+    digest: d983af5e75db8f06801a9fe6283d13277f713e86fbf4e861259efaa10dab23b5
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: ocirepository-not-latest
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/ocirepository-not-latest:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/ocirepository-not-latest-1.0.6/ocirepository-not-latest-1.0.6.tgz
+    version: 1.0.6
+  ocirepository-organization-domains:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: OCIRepository Organization Domains
+      kubewarden/mutation: "false"
+      kubewarden/resources: OCIRepository
+      kubewarden/rules: |
+        - apiGroups:
+          - source.toolkit.fluxcd.io
+          apiVersions:
+          - v1beta2
+          resources:
+          - ocirepositories
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:24.016302963Z"
+    description: OCIRepository resources must only be from allowed organization domains.
+    digest: fc50b08e3ca90c5d2f3764e2279a02d877b780892e7681e4b050121245983431
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: ocirepository-organization-domains
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/ocirepository-organization-domains:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/ocirepository-organization-domains-1.0.6/ocirepository-organization-domains-1.0.6.tgz
+    version: 1.0.6
+  ocirepository-patch-annotation:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: OCIRepository Patch Annotation
+      kubewarden/mutation: "false"
+      kubewarden/resources: OCIRepository
+      kubewarden/rules: |
+        - apiGroups:
+          - source.toolkit.fluxcd.io
+          apiVersions:
+          - v1beta2
+          resources:
+          - ocirepositories
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:24.274294475Z"
+    description: OCIRepository resources must have a patch annotation that matches
+      the provider.
+    digest: 3377d89cd4810fcd6a31ce0a528769b3e9bcf43d4d6a675b7d582af6f9bb0b39
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: ocirepository-patch-annotation
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/ocirepository-patch-annotation:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/ocirepository-patch-annotation-1.0.6/ocirepository-patch-annotation-1.0.6.tgz
+    version: 1.0.6
+  persistent-volume-access-modes:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Persistent Volume Access Modes
+      kubewarden/mutation: "false"
+      kubewarden/resources: PersistentVolume
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - persistentvolumes
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:24.576280688Z"
+    description: 'A PersistentVolume can be mounted on a host in any way supported
+      by the resource provider. As shown in the table below, providers will have different
+      capabilities and each PV''s access modes are set to the specific modes supported
+      by that particular volume. For example, NFS can support multiple read/write
+      clients, but a specific NFS PV might be exported on the server as read-only.
+      Each PV gets its own set of access modes describing that specific PV''s capabilities.  The
+      access modes are:  * ReadWriteOnce * ReadOnlyMany * ReadWriteMany * ReadWriteOncePod'
+    digest: 7990f6f04a06b3a55c98fb2302c139f613b4e1eaa78036b7686db843b0efe52a
+    home: https://github.com/rancher/suse-security-policies
+    name: persistent-volume-access-modes
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/persistent-volume-access-modes:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/persistent-volume-access-modes-1.0.6/persistent-volume-access-modes-1.0.6.tgz
+    version: 1.0.6
+  persistent-volume-claim-snapshot:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Persistent Volume Claim Snapshot
+      kubewarden/mutation: "false"
+      kubewarden/resources: VolumeSnapshot
+      kubewarden/rules: |
+        - apiGroups:
+          - snapshot.storage.k8s.io
+          apiVersions:
+          - v1
+          resources:
+          - volumesnapshots
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:24.868373042Z"
+    description: This Policy checks for a PVC Snapshot.
+    digest: be41d1950aa05c4ad7f94f65cd8dbaceefa732bd68e596e35bd1b5baa729930b
+    home: https://github.com/rancher/suse-security-policies
+    name: persistent-volume-claim-snapshot
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/persistent-volume-claim-snapshot:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/persistent-volume-claim-snapshot-1.0.6/persistent-volume-claim-snapshot-1.0.6.tgz
+    version: 1.0.6
+  persistentvolumeclaim-storageclass-policy:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: PVC StorageClass Validator
+      kubewarden/mutation: "true"
+      kubewarden/resources: PersistentVolumeClaim
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - persistentvolumeclaims
+          operations:
+          - CREATE
+    apiVersion: v2
+    appVersion: 1.1.11
+    created: "2026-12-14T17:45:25.086682123Z"
+    description: Policy that validates and adjusts the usage of StorageClasses in
+      PersistentVolumeClaims
+    digest: 3e083d126f24c81d987ec2912b0d6438cbf1f550ae2f9068214ddcf38793ae60
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - persistentvolumeclaim
+    - pvc
+    - kubewarden
+    name: persistentvolumeclaim-storageclass-policy
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/persistentvolumeclaim-storageclass-policy:v1.1.11
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/persistentvolumeclaim-storageclass-policy-1.1.11/persistentvolumeclaim-storageclass-policy-1.1.11.tgz
+    version: 1.1.11
+  pod-runtime:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Pod Runtime
+      kubewarden/mutation: "true"
+      kubewarden/resources: Pod
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.15
+    created: "2026-12-14T17:45:25.349769985Z"
+    description: Policy that controls the usage of Pod runtimeClass
+    digest: 92083d1f76cb96b71240ca412e6bbf78edba14beb71542f602f8ec4a6a3b8783
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - pod
+    - runtime
+    - container runtime
+    name: pod-runtime
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/pod-runtime:v1.0.15
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/pod-runtime-1.0.15/pod-runtime-1.0.15.tgz
+    version: 1.0.15
+  probes-policy:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Probes validator policy
+      kubewarden/mutation: "false"
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+    apiVersion: v2
+    appVersion: 1.0.10
+    created: "2026-12-14T17:45:25.617627122Z"
+    description: This policy validates that all containers have livenessProbe and
+      readinessProbe defined.
+    digest: 276860c026ee4ee2a197ee15cdb9cd69eb07331b851cd728321c2d75c9618b57
+    home: https://github.com/rancher/suse-security-policies
+    name: probes-policy
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/probes:v1.0.10
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/probes-policy-1.0.10/probes-policy-1.0.10.tgz
+    version: 1.0.10
+  psa-label-enforcer:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: PSA Label Enforcer
+      kubewarden/mutation: "true"
+      kubewarden/resources: Namespace
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - namespaces
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.17
+    created: "2026-12-14T17:45:25.875667328Z"
+    description: Policy to ensure that namespaces have the required PSA labels configuration
+      for deployment in the cluster.
+    digest: 3fdb68ecba58a03e9fb8cdb2baccbdff0a4e0460af9e50406de499fa4e6a605a
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - namespace
+    - psa
+    - kubewarden
+    name: psa-label-enforcer
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/psa-label-enforcer:v1.0.17
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/psa-label-enforcer-1.0.17/psa-label-enforcer-1.0.17.tgz
+    version: 1.0.17
+  psp-apparmor:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Apparmor PSP
+      kubewarden/mutation: "false"
+      kubewarden/resources: Pod
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.17
+    created: "2026-12-14T17:45:26.176207739Z"
+    description: Replacement for the Kubernetes Pod Security Policy that controls
+      the usage of AppArmor profiles
+    digest: 455a55f8ae307b1560b41e30e579617eecccb366bb8df69bb3a2fa8b8449c60e
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - psp
+    - apparmor
+    name: psp-apparmor
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/apparmor-psp:v1.0.17
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/psp-apparmor-1.0.17/psp-apparmor-1.0.17.tgz
+    version: 1.0.17
+  rancher-project-quotas-namespace-validator:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/contextAwareResources: |
+        - apiVersion: management.cattle.io/v3
+          kind: Project
+      kubewarden/displayName: Rancher Project quotas namespace validator
+      kubewarden/mutation: "false"
+      kubewarden/resources: management.cattle.io/Project
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - namespace
+          operations:
+          - CREATE
+    apiVersion: v2
+    appVersion: 1.0.16
+    created: "2026-12-14T17:45:26.422104592Z"
+    description: Prevent the creation of Namespace under a Rancher Project that doesn't
+      have any resource quota left
+    digest: 4ee54b4b11296e9c74de1b865f951d4000e359e44b39f1e12383e028762ff847
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - rancher
+    - project
+    - quotas
+    name: rancher-project-quotas-namespace-validator
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/rancher-project-quotas-namespace-validator:v1.0.16
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/rancher-project-quotas-namespace-validator-1.0.16/rancher-project-quotas-namespace-validator-1.0.16.tgz
+    version: 1.0.16
+  rbac-prohibit-list-secrets:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Rbac Prohibit List On Secrets
+      kubewarden/mutation: "false"
+      kubewarden/resources: Role, ClusterRole
+      kubewarden/rules: |
+        - apiGroups:
+          - rbac.authorization.k8s.io
+          apiVersions:
+          - v1
+          resources:
+          - roles
+          - clusterroles
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:26.747095944Z"
+    description: This Policy will violate if any RBAC ClusterRoles or Roles are designated
+      with 'list' verb on 'secrets' resource.
+    digest: c0d6119497fec44e3a06a1662e27f6ccfc11ba9ae4329a8b8c9106fabff62c49
+    home: https://github.com/rancher/suse-security-policies
+    name: rbac-prohibit-list-secrets
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/rbac-prohibit-list-secrets:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/rbac-prohibit-list-secrets-1.0.6/rbac-prohibit-list-secrets-1.0.6.tgz
+    version: 1.0.6
+  rbac-prohibit-watch-secrets:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Rbac Prohibit Watch On Secrets
+      kubewarden/mutation: "false"
+      kubewarden/resources: Role, ClusterRole
+      kubewarden/rules: |
+        - apiGroups:
+          - rbac.authorization.k8s.io
+          apiVersions:
+          - v1
+          resources:
+          - roles
+          - clusterroles
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:27.038353688Z"
+    description: This Policy will violate if any RBAC ClusterRoles or Roles are designated
+      with 'watch' verb on 'secrets' resource.
+    digest: 58f6c4ce11caf926ed92c125e7579529ef17781b6b7061c55ac00a38666cda0f
+    home: https://github.com/rancher/suse-security-policies
+    name: rbac-prohibit-watch-secrets
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/rbac-prohibit-watch-secrets:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/rbac-prohibit-watch-secrets-1.0.6/rbac-prohibit-watch-secrets-1.0.6.tgz
+    version: 1.0.6
+  rbac-prohibit-wildcard-secrets:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Rbac Prohibit Wildcard On Secrets
+      kubewarden/mutation: "false"
+      kubewarden/resources: Role, ClusterRole
+      kubewarden/rules: |
+        - apiGroups:
+          - rbac.authorization.k8s.io
+          apiVersions:
+          - v1
+          resources:
+          - roles
+          - clusterroles
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:27.291799481Z"
+    description: This Policy will violate if any RBAC ClusterRoles or Roles are designated
+      with 'wildcard' verb on 'secrets' resource.
+    digest: 2c653ebdcb23557a773d4bf42cc50726ff4c8d66df05cf95481417b68fcb3d21
+    home: https://github.com/rancher/suse-security-policies
+    name: rbac-prohibit-wildcard-secrets
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/rbac-prohibit-wildcard-secrets:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/rbac-prohibit-wildcard-secrets-1.0.6/rbac-prohibit-wildcard-secrets-1.0.6.tgz
+    version: 1.0.6
+  rbac-prohibit-wildcards-policyrule-resources:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Rbac Prohibit Wildcards on Policy Rule Resources
+      kubewarden/mutation: "false"
+      kubewarden/resources: Role, ClusterRole
+      kubewarden/rules: |
+        - apiGroups:
+          - rbac.authorization.k8s.io
+          apiVersions:
+          - v1
+          resources:
+          - roles
+          - clusterroles
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.7
+    created: "2026-12-14T17:45:27.54056608Z"
+    description: 'This Policy prohibits various resources from being set with wildcards
+      for Role or ClusterRole resources, except for the `cluster-admin` ClusterRole.
+      It will check each resource specified for the verb specified. The wildcards
+      will be checked in:  ### Resources In the Kubernetes API, most resources are
+      represented and accessed using a string representation of their object name,
+      such as pods for a Pod. RBAC refers to resources using exactly the same name
+      that appears in the URL for the relevant API endpoint.   ### Verbs API verbs
+      like get, list, create, update, patch, watch, delete, and deletecollection are
+      used for resource requests.   ### API Groups The API Group being accessed (for
+      resource requests only).  ### Non Resource URLs Requests to endpoints other
+      than /api/v1/... or /apis/<group>/<version>/... are considered "non-resource
+      requests", and use the lower-cased HTTP method of the request as the verb.'
+    digest: 7669c8c7b95401d21d14efe912232ed2ed7caa49ea144d8e58c2905363e6a5aa
+    home: https://github.com/rancher/suse-security-policies
+    name: rbac-prohibit-wildcards-policyrule-resources
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/rbac-prohibit-wildcards-policyrule-resources:v1.0.7
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/rbac-prohibit-wildcards-policyrule-resources-1.0.7/rbac-prohibit-wildcards-policyrule-resources-1.0.7.tgz
+    version: 1.0.7
+  rbac-prohibit-wildcards-policyrule-verbs:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Rbac Prohibit Wildcards on Policy Rule Verbs
+      kubewarden/mutation: "false"
+      kubewarden/resources: Role, ClusterRole
+      kubewarden/rules: |
+        - apiGroups:
+          - rbac.authorization.k8s.io
+          apiVersions:
+          - v1
+          resources:
+          - roles
+          - clusterroles
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.7
+    created: "2026-12-14T17:45:27.839653931Z"
+    description: 'This Policy prohibits various resources from being set with wildcards
+      for Role or ClusterRole resources, except for the `cluster-admin` ClusterRole.
+      It will check each resource specified for the verb specified. The wildcards
+      will be checked in:  ### Resources In the Kubernetes API, most resources are
+      represented and accessed using a string representation of their object name,
+      such as pods for a Pod. RBAC refers to resources using exactly the same name
+      that appears in the URL for the relevant API endpoint.   ### Verbs API verbs
+      like get, list, create, update, patch, watch, delete, and deletecollection are
+      used for resource requests.   ### API Groups The API Group being accessed (for
+      resource requests only).  ### Non Resource URLs Requests to endpoints other
+      than /api/v1/... or /apis/<group>/<version>/... are considered "non-resource
+      requests", and use the lower-cased HTTP method of the request as the verb.'
+    digest: bc0eed8ef446467d20565ed84daa09ef13ceda6db739a1b4e87c3cb8c77772a5
+    home: https://github.com/rancher/suse-security-policies
+    name: rbac-prohibit-wildcards-policyrule-verbs
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/rbac-prohibit-wildcards-policyrule-verbs:v1.0.7
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/rbac-prohibit-wildcards-policyrule-verbs-1.0.7/rbac-prohibit-wildcards-policyrule-verbs-1.0.7.tgz
+    version: 1.0.7
+  readonly-root-filesystem-psp:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Readonly Root Filesystem PSP
+      kubewarden/mutation: "false"
+      kubewarden/resources: Pod
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.16
+    created: "2026-12-14T17:45:28.158128242Z"
+    description: A Kubewarden policy that enforces root filesystem to be readonly
+    digest: f02e26f2c0eb0f30f5053941004bb4d0b1fe503f0fad0e250ae42945d424595b
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - psp
+    - container
+    - filesystem
+    - volume
+    name: readonly-root-filesystem-psp
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/readonly-root-filesystem-psp:v1.0.16
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/readonly-root-filesystem-psp-1.0.16/readonly-root-filesystem-psp-1.0.16.tgz
+    version: 1.0.16
+  resource-quota-setting-is-missing:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Resource Quota Setting Is Missing
+      kubewarden/mutation: "false"
+      kubewarden/resources: ResourceQuota
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - resourcequotas
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:28.423341014Z"
+    description: When creating resource quotas per namespace, ensure CPU and Memory
+      requests and limits are set.
+    digest: 2530b989b0c271ccfdd93e7b8c65fea641e83ef50d99d3b33f78e12ce0111aaa
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - soc2-type1
+    name: resource-quota-setting-is-missing
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/resource-quota-setting-is-missing:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/resource-quota-setting-is-missing-1.0.6/resource-quota-setting-is-missing-1.0.6.tgz
+    version: 1.0.6
+  resource-reconcile-interval:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Resource Reconcile Interval Must Be Set Between Lower
+        and Upper Bound
+      kubewarden/mutation: "false"
+      kubewarden/resources: HelmRelease, GitRepository, OCIRepository, Bucket, HelmChart,
+        HelmRepository, Kustomization
+      kubewarden/rules: |
+        - apiGroups:
+          - helm.toolkit.fluxcd.io
+          apiVersions:
+          - v2
+          resources:
+          - helmreleases
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - source.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - gitrepositories
+          - ocirepositories
+          - buckets
+          - helmcharts
+          - helmrepositories
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - kustomize.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - kustomizations
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.7
+    created: "2026-12-14T17:45:28.695081237Z"
+    description: The reconcile interval of a Resource must be set between a lower
+      and upper bound, lower_bound & upper_bound must be in seconds .
+    digest: 45a3ceb31906ffcf51548628d763282bded93217c9a381d139a666ca83791a28
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: resource-reconcile-interval
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/resource-reconcile-interval:v1.0.7
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/resource-reconcile-interval-1.0.7/resource-reconcile-interval-1.0.7.tgz
+    version: 1.0.7
+  resource-suspend-waiver:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Resource Suspend Waiver
+      kubewarden/mutation: "false"
+      kubewarden/resources: HelmRelease, GitRepository, OCIRepository, Bucket, HelmChart,
+        HelmRepository, Kustomization
+      kubewarden/rules: |
+        - apiGroups:
+          - helm.toolkit.fluxcd.io
+          apiVersions:
+          - v2
+          resources:
+          - helmreleases
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - source.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - gitrepositories
+          - ocirepositories
+          - buckets
+          - helmcharts
+          - helmrepositories
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - kustomize.toolkit.fluxcd.io
+          apiVersions:
+          - v1
+          resources:
+          - kustomizations
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-14T17:45:28.945750507Z"
+    description: Resource cannot be suspended unless it's on the waiver list.
+    digest: 2f0720eb59da079de01d03c18d142e4e3f50a43890226dbf5c35a46eda373ede
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - flux
+    name: resource-suspend-waiver
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/resource-suspend-waiver:v1.0.6
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/resource-suspend-waiver-1.0.6/resource-suspend-waiver-1.0.6.tgz
+    version: 1.0.6
+  safe-annotations:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Safe Annotations
+      kubewarden/mutation: "false"
+      kubewarden/resources: '*'
+      kubewarden/rules: |
+        - apiGroups:
+          - '*'
+          apiVersions:
+          - '*'
+          resources:
+          - '*'
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.10
+    created: "2026-12-14T17:45:29.239785264Z"
+    description: A policy that validates Kubernetes' resource annotations
+    digest: 0c716fa5d8c9f4c788641be5f5bed07523c5f13c19c2f942046cf7d8699620ac
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - annotations
+    name: safe-annotations
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/safe-annotations:v1.0.10
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/safe-annotations-1.0.10/safe-annotations-1.0.10.tgz
+    version: 1.0.10
+  safe-labels:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Safe Labels
+      kubewarden/mutation: "false"
+      kubewarden/resources: '*'
+      kubewarden/rules: |
+        - apiGroups:
+          - '*'
+          apiVersions:
+          - '*'
+          resources:
+          - '*'
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.15
+    created: "2026-12-14T17:45:29.476176693Z"
+    description: A policy that validates Kubernetes' resource labels
+    digest: 9ad3e290582b902624e82034ea22c596c581d390bd4507ca404c546430c3f1a3
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - labels
+    name: safe-labels
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/safe-labels:v1.0.15
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/safe-labels-1.0.15/safe-labels-1.0.15.tgz
+    version: 1.0.15
+  sysctl-psp:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Sysctl PSP
+      kubewarden/mutation: "false"
+      kubewarden/resources: Pod
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.17
+    created: "2026-12-14T17:45:29.774461849Z"
+    description: A Pod Security Policy that controls usage of sysctls in pods
+    digest: fa5e6569177d3747171f874f9ab17844b2f2f2e71d4b0d3c1bb0d4483b1f159f
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - sysctl
+    - psp
+    - pod
+    name: sysctl-psp
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/sysctl-psp:v1.0.17
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/sysctl-psp-1.0.17/sysctl-psp-1.0.17.tgz
+    version: 1.0.17
+  trusted-repos:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Trusted Repos
+      kubewarden/mutation: "false"
+      kubewarden/resources: Pod
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - statefulsets
+          - daemonsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 2.1.7
+    created: "2026-12-14T17:45:30.048520285Z"
+    description: Kubewarden policy that restricts which registries, tags, and images
+      pods in your cluster can refer to, with wildcard pattern support
+    digest: f92184df414c49c571bd36a2930724c26f2071ff904b944becc73a0672067e9a
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - image
+    - registry
+    - tag
+    - wildcard
+    name: trusted-repos
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/trusted-repos:v2.1.7
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/trusted-repos-2.1.7/trusted-repos-2.1.7.tgz
+    version: 2.1.7
+  unique-service-selector-policy:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/contextAwareResources: |
+        - apiVersion: v1
+          kind: Service
+      kubewarden/displayName: Unique service selector
+      kubewarden/mutation: "false"
+      kubewarden/resources: Service
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - services
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.16
+    created: "2026-12-14T17:45:30.29084235Z"
+    description: Policy validates that there are no services with the same set of
+      selectors
+    digest: 6a90f8e8c2b4a31006231af3e287e194e13ec67a904a4e76a0a18452e8fc1b9b
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - service
+    - selector
+    name: unique-service-selector-policy
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/unique-service-selector-policy:v1.0.16
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/unique-service-selector-policy-1.0.16/unique-service-selector-policy-1.0.16.tgz
+    version: 1.0.16
+  verify-image-signatures:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: Verify Image Signatures
+      kubewarden/mutation: "true"
+      kubewarden/resources: Pod
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - statefulsets
+          - daemonsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.14
+    created: "2026-12-14T17:45:30.651153854Z"
+    description: A Kubewarden Policy that verifies all the signatures of the container
+      images referenced by a Pod
+    digest: a0e6be85eaf5784114615f87a8eacd7da694fc3cce147e712c0d01b8a9d1d43e
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - pod
+    - signature
+    - sigstore
+    - trusted
+    name: verify-image-signatures
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/verify-image-signatures:v1.0.14
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/verify-image-signatures-1.0.14/verify-image-signatures-1.0.14.tgz
+    version: 1.0.14
+  volumemounts:
+  - annotations:
+      catalog.cattle.io/hidden: "true"
+      catalog.cattle.io/type: kubewarden-policy
+      catalog.cattle.io/ui-component: kubewarden
+      kubewarden/displayName: volumeMounts
+      kubewarden/mutation: "false"
+      kubewarden/resources: Pod,Deployment,Replicaset,Statefulset,Daemonset,Replicationcontroller,Job,Cronjob
+      kubewarden/rules: |
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - pods
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - ''
+          apiVersions:
+          - v1
+          resources:
+          - replicationcontrollers
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - apps
+          apiVersions:
+          - v1
+          resources:
+          - deployments
+          - replicasets
+          - statefulsets
+          - daemonsets
+          operations:
+          - CREATE
+          - UPDATE
+        - apiGroups:
+          - batch
+          apiVersions:
+          - v1
+          resources:
+          - jobs
+          - cronjobs
+          operations:
+          - CREATE
+          - UPDATE
+    apiVersion: v2
+    appVersion: 1.0.15
+    created: "2026-12-14T17:45:30.966766936Z"
+    description: Policy that inspects containers, init containers, and ephemeral containers,
+      and restricts their usage of volumes by  checking the `volume` name being used
+      in `volumeMounts[*].name`
+    digest: 6691a3068adb5622b609337b5ae7c368a85815f20994c6111b3694fcbd6d6d95
+    home: https://github.com/rancher/suse-security-policies
+    keywords:
+    - container
+    - volumeMounts
+    - volume
+    - pod
+    - workload resources
+    name: volumemounts
+    sources:
+    - oci://registry.rancher.com/rancher/suse-security-policies/volumemounts:v1.0.15
+    urls:
+    - https://github.com/rancher/suse-security-policy-catalog/releases/download/volumemounts-1.0.15/volumemounts-1.0.15.tgz
+    version: 1.0.15
+generated: "2026-12-14T17:45:30.96678986Z"
