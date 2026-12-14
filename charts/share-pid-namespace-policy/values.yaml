@@ -1,6 +1,0 @@
-global:
-  cattle:
-    systemDefaultRegistry: ghcr.io
-module:
-  repository: kubewarden/policies/share-pid-namespace-policy
-  tag: v1.0.15

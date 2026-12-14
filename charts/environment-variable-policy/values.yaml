@@ -1,6 +1,0 @@
-global:
-  cattle:
-    systemDefaultRegistry: ghcr.io
-module:
-  repository: kubewarden/policies/environment-variable-policy
-  tag: v3.0.6

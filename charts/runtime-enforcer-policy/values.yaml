@@ -1,6 +1,0 @@
-global:
-  cattle:
-    systemDefaultRegistry: ghcr.io
-module:
-  repository: kubewarden/policies/runtime-enforcer
-  tag: v0.2.0

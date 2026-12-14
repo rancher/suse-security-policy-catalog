@@ -1,6 +1,0 @@
-global:
-  cattle:
-    systemDefaultRegistry: ghcr.io
-module:
-  repository: kubewarden/policies/volumes-psp
-  tag: v1.1.12
